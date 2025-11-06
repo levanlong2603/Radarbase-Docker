@@ -1,4 +1,4 @@
-FROM openjdk:8-alpine
+FROM eclipse-temurin:8-jdk-alpine
 
 MAINTAINER Joris Borgdorff <joris@thehyve.nl>
 

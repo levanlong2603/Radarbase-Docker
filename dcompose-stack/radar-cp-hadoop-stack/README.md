@@ -1,5 +1,42 @@
 # RADAR platform
 
+## Hướng dẫn nhanh (Tiếng Việt)
+
+Các bước tối thiểu để khởi chạy stack RADAR này trên máy chủ của bạn:
+
+1. Sao chép file cấu hình môi trường mẫu và chỉnh sửa các biến cần thiết:
+
+```bash
+cd /home/long/Desktop/Radarbase-Docker/dcompose-stack/radar-cp-hadoop-stack
+cp etc/env.template .env
+# Mở .env và chỉnh sửa SERVER_NAME, MAINTAINER_EMAIL, và các giá trị khác
+```
+
+2. Sao chép cấu hình SMTP và các template cấu hình khác (nếu cần):
+
+```bash
+cp etc/smtp.env.template etc/smtp.env
+cp etc/managementportal/config/oauth_client_details.csv.template \
+	etc/managementportal/config/oauth_client_details.csv
+cp etc/radar-backend/radar.yml.template etc/radar-backend/radar.yml
+```
+
+3. Khởi chạy stack bằng script tiện ích hoặc docker compose trực tiếp:
+
+```bash
+# Cách khuyến nghị (sử dụng script tiện ích có sẵn)
+bin/radar-docker install
+
+# Hoặc chạy docker compose trực tiếp (từ cùng thư mục)
+docker compose up -d --build
+```
+
+Ghi chú:
+- Nếu thay đổi `.env` hoặc `docker-compose.yml`, hãy chạy lại `bin/radar-docker install`.
+- Nếu server của bạn đứng sau reverse proxy, cấu hình `NGINX_PROXIES` trong `.env`.
+- Yêu cầu tối thiểu: ~16GB RAM và 4 CPU (tùy thành phần bạn bật thêm).
+
+
 This docker-compose stack contains the full operational RADAR platform. Once configured, it is meant to run on a single server with at least 16 GB memory and 4 CPU cores. It is tested on Ubuntu 16.04 and on macOS 11.1 with Docker 17.06.
 
 ## Configuration
